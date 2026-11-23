@@ -1,0 +1,20 @@
+# Build output and VCS
+target/
+.git/
+.gitignore
+
+# Local secrets and environment
+.env
+.env.*
+!.env.example
+
+# Not needed to build the binary
+docker-compose.yml
+Dockerfile
+.dockerignore
+README.md
+CLAUDE.md
+.github/
+
+# Documentation
+docs/

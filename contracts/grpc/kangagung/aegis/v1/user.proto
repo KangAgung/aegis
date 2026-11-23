@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package kangagung.aegis.v1;
+
+import "google/protobuf/timestamp.proto";
+
+
+service UserService {
+  rpc GetUser(GetUserRequest) returns (GetUserResponse);
+}
+
+message GetUserRequest {
+  string id = 1;
+}
+
+message GetUserResponse {
+  User user = 1;
+}
+
+message User {
+  string id = 1;
+  string email = 2;
+  string display_name = 3;
+  Role role = 4;
+  google.protobuf.Timestamp email_verified_at = 5;
+  google.protobuf.Timestamp created_at = 6;
+}
+
+enum Role {
+  ROLE_UNSPECIFIED = 0;
+  ROLE_USER = 1;
+  ROLE_ADMIN = 2;
+}
