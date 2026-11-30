@@ -14,3 +14,17 @@ pub struct User {
     pub created_at: DateTime<Utc>,
     pub updated_at: DateTime<Utc>,
 }
+
+pub struct UserCredentials {
+    pub id: Uuid,
+    pub password_hash: String,
+    pub role: Role,
+    pub email_verified_at: Option<DateTime<Utc>>,
+}
+
+pub struct NewUser<'a> {
+    pub id: Uuid,
+    pub email: &'a str,
+    pub password_hash: &'a str,
+    pub display_name: &'a str,
+}
