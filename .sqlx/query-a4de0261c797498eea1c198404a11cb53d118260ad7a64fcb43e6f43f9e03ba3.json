@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE users\n        SET password_hash = $2,\n            email_verified_at = COALESCE(email_verified_at, now()),\n            updated_at = now()\n        WHERE id = $1\n        RETURNING email::text AS \"email!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "email!",
+        "type_info": "Text",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "a4de0261c797498eea1c198404a11cb53d118260ad7a64fcb43e6f43f9e03ba3"
+}
