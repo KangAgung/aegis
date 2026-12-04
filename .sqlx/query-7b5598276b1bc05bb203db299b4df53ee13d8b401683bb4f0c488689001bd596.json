@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE sessions\n        SET refresh_token_hash = $3,\n            expires_at = $4,\n            last_used_at = now(),\n            ip_address = $5,\n            user_agent = $6,\n            city = $7,\n            country_code = $8,\n            latitude = $9,\n            longitude = $10\n        WHERE id = $1 AND refresh_token_hash = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Bytea",
+        "Bytea",
+        "Timestamptz",
+        "Inet",
+        "Text",
+        "Varchar",
+        "Varchar",
+        "Float8",
+        "Float8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7b5598276b1bc05bb203db299b4df53ee13d8b401683bb4f0c488689001bd596"
+}

@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO sessions (\n            id, user_id, refresh_token_hash, remember_me, expires_at,\n            ip_address, user_agent, city, country_code, latitude, longitude\n        )\n        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Bytea",
+        "Bool",
+        "Timestamptz",
+        "Inet",
+        "Text",
+        "Varchar",
+        "Varchar",
+        "Float8",
+        "Float8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "4afd18c85d99f14344b78f675ec1947a51c24e008ad60c0a8b53be016f21a03c"
+}
