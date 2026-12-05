@@ -57,7 +57,7 @@ pub async fn list_by_user_id(db: impl PgExecutor<'_>, user_id: Uuid) -> sqlx::Re
     .await
 }
 
-pub async fn rotate(db: impl PgExecutor<'_>, data: SessionRotation<'_>) -> sqlx::Result<u64> {
+pub async fn rotate(db: impl PgExecutor<'_>, data: SessionRotation<'_>) -> sqlx::Result<bool> {
     let result = sqlx::query!(
         r#"UPDATE sessions
         SET refresh_token_hash = $3,
@@ -83,7 +83,7 @@ pub async fn rotate(db: impl PgExecutor<'_>, data: SessionRotation<'_>) -> sqlx:
     )
     .execute(db)
     .await?;
-    Ok(result.rows_affected())
+    Ok(result.rows_affected() == 1)
 }
 
 pub async fn delete_by_id_and_user_id(
